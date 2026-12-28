@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Новогоднее поздравление для Папы и Мамы к 2027 году.">
+    <meta name="theme-color" content="#081c24">
+
+    <title>С любовью для Папы и Мамы — 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="#welcome" data-scene-link="welcome" aria-label="Перейти к началу поздравления">
+                <span class="brand__mark" aria-hidden="true">2027</span>
+                <span class="brand__text">С любовью для Папы и Мамы</span>
+            </a>
+
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="scene-navigation">
+                <span class="menu-button__line"></span>
+                <span class="menu-button__line"></span>
+                <span class="sr-only">Открыть навигацию</span>
+            </button>
+
+            <nav class="scene-navigation" id="scene-navigation" aria-label="Навигация по сценам">
+                <ol class="scene-navigation__list">
+                    <li><a class="scene-navigation__link is-active" href="#welcome" data-scene-link="welcome">Начало</a></li>
+                    <li><a class="scene-navigation__link" href="#wishes" data-scene-link="wishes">Пожелания</a></li>
+                    <li><a class="scene-navigation__link" href="#memories" data-scene-link="memories">Моменты</a></li>
+                    <li><a class="scene-navigation__link" href="#finale" data-scene-link="finale">Финал</a></li>
+                </ol>
+            </nav>
+        </header>
+
+        <main class="scenes" id="main-content">
+            <section class="scene scene--welcome is-active" id="welcome" data-scene="welcome" aria-labelledby="welcome-title">
+                <canvas class="snow-canvas" data-snow-canvas aria-hidden="true"></canvas>
+                <div class="starfield" data-starfield aria-hidden="true"></div>
+                <div class="forest" data-forest aria-hidden="true"></div>
+
+                <div class="tree-stage" aria-hidden="true">
+                    <svg class="christmas-tree" viewBox="0 0 520 720" role="presentation">
+                        <defs>
+                            <linearGradient id="tree-foliage" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#174d45"/>
+                                <stop offset="0.45" stop-color="#0a322f"/>
+                                <stop offset="1" stop-color="#031819"/>
+                            </linearGradient>
+                            <linearGradient id="tree-shadow" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#020e11"/>
+                                <stop offset="0.55" stop-color="#0b302d"/>
+                                <stop offset="1" stop-color="#020d10"/>
+                            </linearGradient>
+                            <radialGradient id="tree-glow">
+                                <stop offset="0" stop-color="#f8dfa0" stop-opacity="0.45"/>
+                                <stop offset="1" stop-color="#d7b76a" stop-opacity="0"/>
+                            </radialGradient>
+                            <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%">
+                                <feGaussianBlur stdDeviation="5" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <ellipse cx="260" cy="660" rx="190" ry="34" fill="#020d10" opacity="0.68"/>
+                        <circle cx="260" cy="355" r="220" fill="url(#tree-glow)" opacity="0.24"/>
+
+                        <g class="tree-foliage">
+                            <path d="M260 46 L204 142 L232 132 L164 240 L211 224 L119 355 L192 333 L72 485 L205 454 L60 614 L460 614 L345 454 L478 485 L358 333 L431 355 L339 224 L386 240 L318 132 L346 142 Z" fill="url(#tree-foliage)"/>
+                            <path d="M260 46 L204 142 L232 132 L164 240 L211 224 L119 355 L192 333 L72 485 L205 454 L60 614 L260 614 Z" fill="url(#tree-shadow)" opacity="0.38"/>
+                            <path d="M260 46 L346 142 L318 132 L386 240 L339 224 L431 355 L358 333 L478 485 L345 454 L460 614 L260 614 Z" fill="#0b3a34" opacity="0.33"/>
+                        </g>
+
+                        <g class="tree-snow" fill="#dce8e3" opacity="0.35">
+                            <path d="M210 145 L260 68 L310 145 L280 133 L260 151 L240 133 Z"/>
+                            <path d="M160 246 L260 126 L360 246 L322 226 L274 255 L236 229 L195 251 Z"/>
+                            <path d="M116 358 L260 205 L404 358 L350 335 L296 367 L245 337 L190 363 Z"/>
+                            <path d="M70 492 L260 300 L450 492 L379 462 L310 504 L244 461 L172 492 Z"/>
+                        </g>
+
+                        <g class="tree-garland" fill="none" stroke="#e8c870" stroke-width="3" opacity="0.72">
+                            <path d="M179 174 Q260 218 341 174"/>
+                            <path d="M145 276 Q260 334 375 276"/>
+                            <path d="M112 390 Q260 463 408 390"/>
+                            <path d="M82 507 Q260 594 438 507"/>
+                        </g>
+
+                        <g class="tree-lights" data-tree-lights></g>
+
+                        <g class="tree-star" filter="url(#soft-glow)">
+                            <path d="M260 12 L273 40 L304 42 L280 62 L287 93 L260 75 L233 93 L240 62 L216 42 L247 40 Z" fill="#f4d77f"/>
+                            <circle cx="260" cy="54" r="10" fill="#fff7d6"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="scene__content scene__content--welcome">
+                    <p class="eyebrow">Эң кымбаттуу адамдарга</p>
+                    <h1 id="welcome-title" tabindex="-1">
+                        Кымбаттуу
+                        <span>Атам жана Апам!</span>
+                    </h1>
+                    <p class="scene__lead"> Сиздер үчүн өзгөчө бир белегибиз бар...</p>
+                    <p class="scene__year">2027-Жаңы жылыңыздар менен!</p>
+                    <button class="primary-button primary-button--gold" type="button" data-next-scene="wishes">
+                        Куттуктоону ачуу
+                        <span aria-hidden="true">✨</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="scene scene--wishes" id="wishes" data-scene="wishes" aria-labelledby="wishes-title" hidden>
+                <canvas class="snow-canvas snow-canvas--wishes" data-snow-canvas data-snow-scene="wishes" aria-hidden="true"></canvas>
+                <div class="wishes-particles" data-wishes-particles aria-hidden="true"></div>
+                <div class="wishes-candle wishes-candle--left" aria-hidden="true">
+                    <span class="wishes-candle__flame"></span>
+                </div>
+                <div class="wishes-candle wishes-candle--right" aria-hidden="true">
+                    <span class="wishes-candle__flame"></span>
+                </div>
+
+                <div class="wishes-tree" aria-hidden="true">
+                    <svg viewBox="0 0 620 760" role="presentation">
+                        <defs>
+                            <linearGradient id="wishes-tree-foliage" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#1b5a50"/>
+                                <stop offset="0.5" stop-color="#0a3733"/>
+                                <stop offset="1" stop-color="#03191b"/>
+                            </linearGradient>
+                            <radialGradient id="wishes-tree-light">
+                                <stop offset="0" stop-color="#f8dda0" stop-opacity="0.38"/>
+                                <stop offset="1" stop-color="#d9b55e" stop-opacity="0"/>
+                            </radialGradient>
+                            <filter id="wishes-glow" x="-100%" y="-100%" width="300%" height="300%">
+                                <feGaussianBlur stdDeviation="6" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <ellipse cx="310" cy="704" rx="238" ry="44" fill="#020d10" opacity="0.78"/>
+                        <circle cx="310" cy="400" r="285" fill="url(#wishes-tree-light)" opacity="0.26"/>
+                        <path d="M310 44 L254 150 L286 139 L213 258 L263 240 L162 385 L239 359 L89 535 L244 497 L72 662 L548 662 L376 497 L531 535 L381 359 L458 385 L357 240 L407 258 L334 139 L366 150 Z" fill="url(#wishes-tree-foliage)"/>
+                        <path d="M310 44 L254 150 L286 139 L213 258 L263 240 L162 385 L239 359 L89 535 L244 497 L72 662 L310 662 Z" fill="#020f12" opacity="0.38"/>
+                        <g fill="#dce8e3" opacity="0.3">
+                            <path d="M247 154 L310 68 L373 154 L340 142 L310 162 L280 142 Z"/>
+                            <path d="M195 266 L310 140 L425 266 L384 246 L332 278 L285 249 L236 271 Z"/>
+                            <path d="M145 395 L310 219 L475 395 L420 370 L358 407 L303 371 L243 401 Z"/>
+                            <path d="M90 540 L310 324 L530 540 L456 508 L378 553 L305 505 L225 543 Z"/>
+                        </g>
+                        <g fill="none" stroke="#efcf78" stroke-width="4" opacity="0.82">
+                            <path d="M229 187 Q310 232 391 187"/>
+                            <path d="M187 305 Q310 370 433 305"/>
+                            <path d="M143 427 Q310 510 477 427"/>
+                            <path d="M102 558 Q310 660 518 558"/>
+                        </g>
+                        <g data-wishes-tree-lights></g>
+                        <g class="wishes-tree__star" filter="url(#wishes-glow)">
+                            <path d="M310 7 L324 39 L359 42 L333 65 L341 99 L310 79 L279 99 L287 65 L261 42 L296 39 Z" fill="#f5d77d"/>
+                            <circle cx="310" cy="55" r="12" fill="#fff8d8"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <article class="wishes-card">
+                    <div class="wishes-card__content">
+                        <p class="eyebrow wishes-card__eyebrow">Жаңы жылдык кат</p>
+                        <h2 id="wishes-title" tabindex="-1">Кымбаттуу Атам жана Апам!  <span class="heart-pulse" aria-hidden="true">❤️</span></h2>
+
+                        <div class="wishes-message">
+                            <p class="wishes-message__lead">Мына, 2027-жаңы жыл да кирип келүүдө.</p>
+                            <p> Сиздерге эң маанилүү сөздөрдү айткыбыз келет — биз үчүн жасап жаткан бардык нерселериңиздерге рахмат.</p>
+                            <p>Сүйүүңүздөр, камкордугуңуздар, чыдамкайлыгыңыздар жана колдооңуздар үчүн рахмат. Ар дайым жаныбызда болуп, бизге ишенип, алдыга умтулууга жардам бергениңиздер үчүн рахмат.</p>
+                            <p>Сиздер — биздин таянычыбыз, жылуулугубуз жана эң чоң бактыбыз.</p>
+                            <p>Жаңы жыл үйүбузго чың ден соолук, тынчтык, кубаныч, бакубатчылык жана бардык тилектериңиздердин орундалышын алып келсин.</p>
+                            <p>Ар бир күнүңүздөр жылмаюуга, жакшы кабарларга жана бактылуу көз ирмемдерге толсун.</p>
+                            <p class="wishes-message__love">Сиздерди абдан жакшы көрөбүз! ❤️<span aria-hidden="true">❤️</span></p>
+                        </div>
+
+                        <div class="wishes-signature">
+                            <p>Чексиз сүйүү менен,<br>балдарыңыздар:</p>
+                            <p>Бегайым • Нуржигит • Нурсултан • Нурислам</p>
+                        </div>
+
+                        <button class="primary-button primary-button--gold wishes-card__button" type="button" data-next-scene="memories">
+                            Кийинкиси — өзгөчө каалоо-тилектер
+                            <span aria-hidden="true">✨</span>
+                        </button>
+                    </div>
+                </article>
+            </section>
+
+            <section class="scene scene--memories" id="memories" data-scene="memories" aria-labelledby="memories-title" hidden>
+                <canvas class="snow-canvas snow-canvas--memories" data-snow-canvas data-snow-scene="memories" aria-hidden="true"></canvas>
+                <div class="memories-stars" data-memories-stars aria-hidden="true"></div>
+                <div class="memories-magic" data-memories-magic aria-hidden="true"></div>
+                <div class="memories-fog" aria-hidden="true"></div>
+
+                <div class="memories-forest" aria-hidden="true">
+                    <span class="memories-forest__pine memories-forest__pine--1"></span>
+                    <span class="memories-forest__pine memories-forest__pine--2"></span>
+                    <span class="memories-forest__pine memories-forest__pine--3"></span>
+                    <span class="memories-forest__pine memories-forest__pine--4"></span>
+                    <span class="memories-forest__pine memories-forest__pine--5"></span>
+                    <span class="memories-forest__pine memories-forest__pine--6"></span>
+                    <span class="memories-forest__pine memories-forest__pine--7"></span>
+                </div>
+
+                <div class="memories-house" aria-hidden="true">
+                    <div class="memories-house__roof"></div>
+                    <div class="memories-house__body">
+                        <span class="memories-house__window memories-house__window--left"></span>
+                        <span class="memories-house__window memories-house__window--right"></span>
+                        <span class="memories-house__door"></span>
+                        <span class="memories-house__chimney"></span>
+                        <span class="memories-house__smoke memories-house__smoke--1"></span>
+                        <span class="memories-house__smoke memories-house__smoke--2"></span>
+                    </div>
+                </div>
+
+                <div class="memories-lantern memories-lantern--left" aria-hidden="true">
+                    <span class="memories-lantern__light"></span>
+                </div>
+                <div class="memories-lantern memories-lantern--right" aria-hidden="true">
+                    <span class="memories-lantern__light"></span>
+                </div>
+
+                <div class="memories-tree" aria-hidden="true">
+                    <svg viewBox="0 0 680 940" role="presentation">
+                        <defs>
+                            <linearGradient id="memories-tree-foliage" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#2e7161"/>
+                                <stop offset="0.28" stop-color="#174f43"/>
+                                <stop offset="0.68" stop-color="#0a332e"/>
+                                <stop offset="1" stop-color="#02191c"/>
+                            </linearGradient>
+                            <radialGradient id="memories-ornament-gold" cx="32%" cy="25%" r="72%">
+                                <stop offset="0" stop-color="#fff5c4"/>
+                                <stop offset="0.16" stop-color="#f7d576"/>
+                                <stop offset="0.48" stop-color="#a66d20"/>
+                                <stop offset="0.74" stop-color="#f1ce72"/>
+                                <stop offset="1" stop-color="#6d4314"/>
+                            </radialGradient>
+                            <radialGradient id="memories-ornament-red" cx="30%" cy="22%" r="78%">
+                                <stop offset="0" stop-color="#ffdae0"/>
+                                <stop offset="0.18" stop-color="#db5268"/>
+                                <stop offset="0.58" stop-color="#8e1d35"/>
+                                <stop offset="1" stop-color="#3d0918"/>
+                            </radialGradient>
+                            <radialGradient id="memories-ornament-blue" cx="28%" cy="20%" r="78%">
+                                <stop offset="0" stop-color="#d9efff"/>
+                                <stop offset="0.18" stop-color="#65a7c9"/>
+                                <stop offset="0.58" stop-color="#285b80"/>
+                                <stop offset="1" stop-color="#10283e"/>
+                            </radialGradient>
+                            <radialGradient id="memories-tree-glow">
+                                <stop offset="0" stop-color="#f9dfa1" stop-opacity="0.48"/>
+                                <stop offset="1" stop-color="#d8b45e" stop-opacity="0"/>
+                            </radialGradient>
+                            <filter id="memories-soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+                                <feGaussianBlur stdDeviation="7" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                            <filter id="memories-needle-texture" x="-20%" y="-20%" width="140%" height="140%">
+                                <feTurbulence type="fractalNoise" baseFrequency="0.055 0.2" numOctaves="2" seed="8" result="noise"/>
+                                <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+                            </filter>
+                        </defs>
+
+                        <ellipse cx="340" cy="864" rx="270" ry="55" fill="#020e12" opacity="0.82"/>
+                        <circle cx="340" cy="470" r="330" fill="url(#memories-tree-glow)" opacity="0.28"/>
+
+                        <g class="memories-tree__foliage">
+                            <path d="M340 50 L278 172 L315 158 L227 302 L282 279 L165 445 L250 414 L88 605 L257 560 L64 775 L616 775 L423 560 L592 605 L430 414 L515 445 L398 279 L453 302 L365 158 L402 172 Z" fill="url(#memories-tree-foliage)" filter="url(#memories-needle-texture)"/>
+                            <path d="M340 50 L278 172 L315 158 L227 302 L282 279 L165 445 L250 414 L88 605 L257 560 L64 775 L340 775 Z" fill="#021416" opacity="0.46"/>
+                        </g>
+
+                        <g class="memories-tree__branches" fill="none" stroke-linecap="round">
+                            <path d="M340 155 Q280 176 217 221" />
+                            <path d="M340 155 Q401 177 465 223" />
+                            <path d="M330 260 Q248 288 174 347" />
+                            <path d="M350 260 Q430 289 505 350" />
+                            <path d="M323 372 Q220 405 116 493" />
+                            <path d="M357 372 Q461 410 566 493" />
+                            <path d="M315 510 Q195 545 81 653" />
+                            <path d="M365 510 Q485 548 599 653" />
+                            <path d="M307 642 Q195 681 99 750" />
+                            <path d="M373 642 Q485 681 581 750" />
+                        </g>
+
+                        <g fill="#e4eee9" opacity="0.36">
+                            <path d="M276 176 L340 72 L404 176 L368 161 L340 184 L312 161 Z"/>
+                            <path d="M218 307 L340 162 L462 307 L416 286 L358 321 L300 288 L254 311 Z"/>
+                            <path d="M155 451 L340 259 L525 451 L467 425 L395 464 L334 425 L268 457 Z"/>
+                            <path d="M86 610 L340 375 L594 610 L515 575 L428 623 L342 572 L260 617 Z"/>
+                        </g>
+
+                        <g class="memories-tree__garlands" fill="none" stroke-linecap="round" stroke-width="5">
+                            <path d="M246 205 Q340 255 434 205" stroke="#f4d879"/>
+                            <path d="M195 335 Q340 405 485 335" stroke="#efb849"/>
+                            <path d="M146 477 Q340 580 534 477" stroke="#f9e498"/>
+                            <path d="M98 633 Q340 754 582 633" stroke="#e8a83d"/>
+                        </g>
+                        <g class="memories-tree__garlands memories-tree__garlands--white" fill="none" stroke-linecap="round" stroke-width="2.2">
+                            <path d="M219 244 Q340 287 461 244" stroke="#fff6d4"/>
+                            <path d="M174 395 Q340 466 506 395" stroke="#fff8df"/>
+                            <path d="M123 554 Q340 657 557 554" stroke="#fff4cf"/>
+                        </g>
+
+                        <g class="memories-tree__ornaments">
+                            <circle cx="340" cy="205" r="13" fill="url(#memories-ornament-gold)"/>
+                            <circle cx="274" cy="315" r="15" fill="url(#memories-ornament-red)"/>
+                            <circle cx="410" cy="335" r="14" fill="url(#memories-ornament-gold)"/>
+                            <circle cx="226" cy="448" r="17" fill="url(#memories-ornament-blue)"/>
+                            <circle cx="340" cy="445" r="18" fill="url(#memories-ornament-red)"/>
+                            <circle cx="455" cy="465" r="16" fill="url(#memories-ornament-gold)"/>
+                            <circle cx="180" cy="592" r="19" fill="url(#memories-ornament-red)"/>
+                            <circle cx="287" cy="610" r="17" fill="url(#memories-ornament-gold)"/>
+                            <circle cx="407" cy="618" r="18" fill="url(#memories-ornament-blue)"/>
+                            <circle cx="520" cy="595" r="17" fill="url(#memories-ornament-red)"/>
+                            <circle cx="340" cy="730" r="21" fill="url(#memories-ornament-gold)"/>
+                        </g>
+                        <g class="memories-tree__ornament-shine" fill="#fff" opacity="0.72">
+                            <ellipse cx="335" cy="199" rx="4" ry="2.2" transform="rotate(-28 335 199)"/>
+                            <ellipse cx="269" cy="309" rx="4.5" ry="2.4" transform="rotate(-28 269 309)"/>
+                            <ellipse cx="405" cy="329" rx="4" ry="2.1" transform="rotate(-28 405 329)"/>
+                            <ellipse cx="220" cy="441" rx="5" ry="2.6" transform="rotate(-28 220 441)"/>
+                            <ellipse cx="334" cy="438" rx="5" ry="2.6" transform="rotate(-28 334 438)"/>
+                            <ellipse cx="449" cy="458" rx="4.5" ry="2.4" transform="rotate(-28 449 458)"/>
+                            <ellipse cx="174" cy="584" rx="5.5" ry="3" transform="rotate(-28 174 584)"/>
+                            <ellipse cx="281" cy="603" rx="5" ry="2.6" transform="rotate(-28 281 603)"/>
+                            <ellipse cx="401" cy="611" rx="5" ry="2.6" transform="rotate(-28 401 611)"/>
+                            <ellipse cx="514" cy="588" rx="5" ry="2.6" transform="rotate(-28 514 588)"/>
+                            <ellipse cx="333" cy="722" rx="6" ry="3.2" transform="rotate(-28 333 722)"/>
+                        </g>
+
+                        <g class="memories-tree__lights" data-memories-tree-lights></g>
+
+                        <g class="memories-tree__star" filter="url(#memories-soft-glow)">
+                            <path d="M340 4 L357 43 L401 48 L368 79 L377 122 L340 99 L303 122 L312 79 L279 48 L323 43 Z" fill="#f6d978"/>
+                            <circle cx="340" cy="64" r="13" fill="#fff9dc"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="memories-gifts" aria-hidden="true">
+                    <span class="memories-gift memories-gift--red"><i></i></span>
+                    <span class="memories-gift memories-gift--gold"><i></i></span>
+                    <span class="memories-gift memories-gift--blue"><i></i></span>
+                </div>
+
+                <div class="memories-copy">
+                    <p class="eyebrow memories-copy__eyebrow">Кышкы жомок</p>
+                    <h2 id="memories-title" tabindex="-1"> Ата, Апа, силер — биздин эң чоң бактыбыз!</h2>
+                    <div class="memories-lines">
+                        <p>Сүйүүңүздөр үчүн рахмат</p>
+                        <p>Камкордугуңуздар жана колдооңуздар үчүн рахмат</p>
+                        <p>Үйүбуздо ар дайым бакыт, ден соолук жана сүйүү болсун.</p>
+                    </div>
+                    <p class="memories-signature">
+                       Чексиз сүйүү менен, балдарыңыздар<br>
+                        <strong>Бегайым, Нуржигит, Нурсултан и Нурислам <span aria-hidden="true">❤️</span></strong>
+                    </p>
+                    <button class="secondary-button memories-copy__button" type="button" data-next-scene="finale">
+                         Кийинкиси
+                    </button>
+                </div>
+            </section>
+
+            <section class="scene scene--finale" id="finale" data-scene="finale" aria-labelledby="finale-title" hidden>
+                <canvas class="snow-canvas snow-canvas--finale" data-snow-canvas data-snow-scene="finale" aria-hidden="true"></canvas>
+                <canvas class="finale-fireworks" data-finale-fireworks aria-hidden="true"></canvas>
+                <div class="finale-stars" data-finale-stars aria-hidden="true"></div>
+                <div class="finale-particles" data-finale-particles aria-hidden="true"></div>
+                <article class="finale-card">
+                    <div class="finale-star" aria-hidden="true">
+                        <span class="finale-star__core"></span>
+                    </div>
+                    <p class="eyebrow finale-card__eyebrow">Сыйкырдуу жаңы жылдык финал</p>
+                    <h2 id="finale-title" tabindex="-1">Кымбаттуу Атам жана Апам!  <span aria-hidden="true">❤️</span></h2>
+                    <div class="finale-card__message">
+                        <p>2027-жыл сиздерге чың ден соолук, бакыт, жан дүйнө тынчтыгын жана көптөгөн кубанычтуу көз ирмемдерди алып келсин.</p>
+                        <p>Сүйүүңүздөр, камкордугуңуздар, чыдамкайлыгыңыздар жана колдооңуздар үчүн рахмат. Сиздер — биздин жашообуздагы эң кымбат адамдарсыздар.</p>
+                        <p> Биз сиздерди абдан жакшы көрөбүз жана ар бир күнүңүздөр жылуулукка, жылмаюуга жана бакубатчылыкка толушун каалайбыз.</p>
+                    </div>
+                    <p class="finale-card__signature">
+                         Чексиз сүйүү менен, балдарыңыздар:
+                        <strong>Сүйүү менен, Бегайым, Нуржигит, Нурсултан жана Нурислам  <span aria-hidden="true">❤️</span></strong>
+                    </p>
+                    <button class="primary-button" type="button" data-finale-surprise>
+                         Акыркы сюрприз
+                    </button>
+                </article>
+                <div class="finale-surprise" aria-live="polite">
+                    <h3>2027-Жаңы жылыңыздар менен!</h3>
+                    <p>Биз сиздерди абдан жакшы көрөбүз! <span aria-hidden="true">❤️</span></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>С любовью для Папы и Мамы · 2027</p>
+        </footer>
+    </div>
+</body>
+</html>
